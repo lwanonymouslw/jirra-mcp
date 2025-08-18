@@ -1,3 +1,4 @@
+uv
 python-dotenv
 langchain-openai
 mcp-use
