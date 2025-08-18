@@ -16,8 +16,10 @@ PROJECT_KEY = os.getenv("PROJECT_KEY")
 ISSUE_KEY = os.getenv("ISSUE_KEY")  
 ATTACHMENT_DOWNLOAD_PATH = "./tmp"  
 
+PORT = os.environ.get("PORT", 10000)
+
 # Create MCP server
-mcp = FastMCP("jira-mcp-server")
+mcp = FastMCP("jira-mcp-server", host="0.0.0.0", port=PORT)
 
 @mcp.tool()
 def get_epic_name_field_id() -> str:
